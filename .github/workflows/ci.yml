@@ -187,7 +187,7 @@ jobs:
 
       - name: Set up Microsoft MPI on Windows
         if: runner.os == 'Windows'
-        uses: mpi4py/setup-mpi@v1.4.5
+        uses: mpi4py/setup-mpi@v1.4.6
         with:
           mpi: msmpi
 
@@ -258,7 +258,7 @@ jobs:
 
       - name: Upload coverage
         if: matrix.mode == 'coverage' || matrix.mode == 'jit-coverage' || matrix.mode == 'disabled-jit-coverage'
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./coverage.xml
           disable_search: true
@@ -268,7 +268,7 @@ jobs:
 
       - name: Upload test results
         if: ${{ !cancelled() && matrix.mode == 'coverage' }}
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./junit.xml
           disable_search: true
@@ -296,7 +296,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Set up MPI
-        uses: mpi4py/setup-mpi@v1.4.5
+        uses: mpi4py/setup-mpi@v1.4.6
         with:
           mpi: ${{ matrix.mpi }}
 
@@ -316,7 +316,7 @@ jobs:
 
       - name: Upload coverage
         if: matrix.coverage == true
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./coverage.xml
           disable_search: true
@@ -326,7 +326,7 @@ jobs:
 
       - name: Upload test results
         if: ${{ !cancelled() && matrix.coverage == true }}
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./junit.xml
           disable_search: true
@@ -369,7 +369,7 @@ jobs:
 
       - name: Upload coverage
         if: matrix.coverage == true
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./coverage.xml
           disable_search: true
@@ -379,7 +379,7 @@ jobs:
 
       - name: Upload test results
         if: ${{ !cancelled() && matrix.coverage == true }}
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./junit.xml
           disable_search: true
